@@ -1,0 +1,103 @@
+from collections import deque
+
+# Dictionary and Set
+products = {}
+codes = set()
+
+# Queue
+orders = deque()
+
+# Stack
+history = []
+
+# Add Product
+def add_product():
+    code = input("Enter code: ")
+
+    if code in codes:
+        print("Duplicate code!")
+    else:
+        name = input("Enter name: ")
+        qty = int(input("Enter quantity: "))
+        products[code] = [name, qty]
+        codes.add(code)
+        print("Product added!")
+
+# Search Product
+def search():
+    code = input("Enter code: ")
+
+    if code in products:
+        print(products[code])
+        history.append(code)
+    else:
+        print("Not found!")
+
+# Add Order
+def add_order():
+    code = input("Enter product code: ")
+    if code in products:
+        orders.append(code)
+        print("Order added!")
+    else:
+        print("Product not found!")
+
+# Process Order
+def process_order():
+    if orders:
+        print("Order processed:", orders.popleft())
+    else:
+        print("No orders!")
+
+# Go Back
+def go_back():
+    if len(history) > 1:
+        history.pop()
+        print("Previous product:", products[history[-1]])
+    else:
+        print("No history!")
+
+# Linked List
+class Node:
+    def _init_(self, data):
+        self.data = data
+        self.next = None
+
+a = Node("Rice")
+b = Node("Milk")
+a.next = b
+
+print("Linked List:")
+print(a.data, "->", a.next.data)
+
+# Tree
+print("Grocery Tree")
+print("Grocery")
+print("  Food")
+print("  Drinks")
+
+# Menu
+while True:
+    print("\n1.Add Product")
+    print("2.Search")
+    print("3.Add Order")
+    print("4.Process Order")
+    print("5.Go Back")
+    print("6.Exit")
+
+    ch = input("Enter choice: ")
+
+    if ch == "1":
+        add_product()
+    elif ch == "2":
+        search()
+    elif ch == "3":
+        add_order()
+    elif ch == "4":
+        process_order()
+    elif ch == "5":
+        go_back()
+    elif ch == "6":
+        break
+    else:
+        print("Invalid choice")
